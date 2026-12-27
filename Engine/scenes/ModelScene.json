@@ -1,0 +1,25 @@
+{
+  "ambient": [0.05, 0.05, 0.06],
+  "background": [0.03, 0.035, 0.05],
+  "camera": { "position": [0.0, 2.4, 5.2], "target": [0.0, 0.8, 0.0], "fov": 45 },
+  "lights": [
+    { "type": "directional", "direction": [-0.6, -1.0, -0.5], "color": [1.0, 0.95, 0.88], "intensity": 2.8 },
+    { "type": "point", "position": [2.5, 2.5, 2.5], "color": [0.5, 0.7, 1.0], "intensity": 12, "range": 12 }
+  ],
+  "materials": {
+    "floor": { "albedoTexture": "checker_albedo.png", "roughness": 0.4, "uvScale": 1.0 },
+    "darkWood": { "baseColor": [0.07, 0.04, 0.03], "roughness": 0.3 }
+  },
+  "entities": [
+    { "name": "floor", "mesh": "plane", "material": "floor", "scale": [8, 1, 8] },
+    {
+      "name": "turntable", "rotationSpeed": [0, 20, 0],
+      "children": [
+        { "name": "light-pawn-1", "model": "pawn.obj", "position": [-1.4, 0, 0] },
+        { "name": "light-pawn-2", "model": "pawn.obj", "position": [1.4, 0, 0] },
+        { "name": "dark-pawn-1", "model": "pawn.obj", "material": "darkWood", "position": [0, 0, -1.4] },
+        { "name": "dark-pawn-2", "model": "pawn.obj", "material": "darkWood", "position": [0, 0, 1.4] }
+      ]
+    }
+  ]
+}

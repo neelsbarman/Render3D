@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RenderCore engine result",
+  "description": "Written by the C++ engine as result.json and read by the C# agent.",
+  "type": "object",
+  "required": ["status", "engineVersion", "graphicsApi", "scene", "resolution", "durationMs", "errorMessage", "artifacts"],
+  "additionalProperties": false,
+  "properties": {
+    "status": { "enum": ["Completed", "Failed"] },
+    "engineVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "graphicsApi": { "enum": ["OpenGL", "DirectX11"] },
+    "scene": { "type": "string", "minLength": 1 },
+    "resolution": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "durationMs": { "type": "number", "minimum": 0 },
+    "errorMessage": { "type": ["string", "null"] },
+    "metrics": {
+      "description": "Only present after a benchmark.",
+      "type": "object",
+      "required": [
+        "frameCount", "averageFps", "averageFrameTimeMs", "p95FrameTimeMs", "cpuFrameTimeMs",
+        "gpuFrameTimeMs", "drawCalls", "objectCount", "memoryBytes"
+      ],
+      "properties": {
+        "frameCount": { "type": "integer", "minimum": 1 },
+        "averageFps": { "type": "number", "minimum": 0 },
+        "averageFrameTimeMs": { "type": "number", "minimum": 0 },
+        "p95FrameTimeMs": { "type": "number", "minimum": 0 },
+        "cpuFrameTimeMs": { "type": "number", "minimum": 0 },
+        "gpuFrameTimeMs": { "type": ["number", "null"], "minimum": 0 },
+        "drawCalls": { "type": "integer", "minimum": 0 },
+        "objectCount": { "type": "integer", "minimum": 0 },
+        "memoryBytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "artifacts": {
+      "description": "File names relative to the folder of result.json.",
+      "type": "object",
+      "required": ["log"],
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

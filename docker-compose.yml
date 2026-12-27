@@ -1,0 +1,21 @@
+# Only the database runs in a container. The engine and the QA agent need direct access to the GPU.
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: rendercore
+      POSTGRES_USER: rendercore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create the file .env first, see .env.example}
+    ports:
+      # Only reachable from this computer.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "rendercore", "-d", "rendercore"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  database:

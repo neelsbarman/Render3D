@@ -1,0 +1,15 @@
+{
+  "mae": 25.688230251736112,
+  "changedPixelPercent": 32.39659288194444,
+  "ssim": 0.8895942487677987,
+  "passed": false,
+  "message": "32.40% of the pixels changed, allowed are 1%; the mean absolute error is 25.69, allowed is 2; the structural similarity is 0.8896, required is 0.95.",
+  "hasBaseline": true,
+  "heatmap": "heatmap.png",
+  "thresholds": {
+    "pixelTolerance": 10,
+    "maxMae": 2.0,
+    "maxChangedPixelPercent": 1.0,
+    "minSsim": 0.95
+  }
+}

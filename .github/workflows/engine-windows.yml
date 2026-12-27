@@ -1,0 +1,30 @@
+name: Engine (Windows)
+
+on:
+  push:
+    paths: [Engine/**, Infrastructure/scripts/build-engine.ps1, .github/workflows/engine-windows.yml]
+  pull_request:
+    paths: [Engine/**, Infrastructure/scripts/build-engine.ps1, .github/workflows/engine-windows.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        run: ./Infrastructure/scripts/build-engine.ps1
+
+      # The hosted runners have no GPU. The graphics tests run in gpu-tests.yml.
+      - name: CPU tests
+        working-directory: Engine/build
+        run: ctest --build-config Release --label-exclude graphics --output-on-failure
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rendercore-windows
+          path: Engine/builds

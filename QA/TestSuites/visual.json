@@ -1,0 +1,18 @@
+{
+  "name": "Visual Regression",
+  "description": "Renders the scene and compares the screenshot with the approved baseline image.",
+  "testType": "Visual",
+  "configuration": {
+    "checks": [
+      "visual"
+    ],
+    "timeoutSeconds": 60,
+    "visual": {
+      "captureFrame": 60,
+      "pixelTolerance": 10,
+      "maxMae": 2.0,
+      "maxChangedPixelPercent": 1.0,
+      "minSsim": 0.95
+    }
+  }
+}

@@ -1,0 +1,32 @@
+name: GPU tests
+
+# Real rendering needs a GPU, a driver and a display. This workflow runs on your own Windows
+# computer, which has to be registered as a self-hosted runner with the label "gpu".
+# It is started by hand, because a self-hosted runner should not execute unreviewed code.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  graphics:
+    runs-on: [self-hosted, windows, gpu]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        run: ./Infrastructure/scripts/build-engine.ps1
+
+      - name: Graphics tests
+        working-directory: Engine/build
+        run: ctest --build-config Release --label-regex graphics --output-on-failure
+
+      - name: Visual regression
+        run: ./Infrastructure/scripts/check-images.ps1
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: rendered-images
+          path: artifacts/check-images

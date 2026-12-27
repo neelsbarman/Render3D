@@ -1,0 +1,19 @@
+{
+  "ambient": [0.06, 0.06, 0.07],
+  "background": [0.02, 0.03, 0.05],
+  "camera": { "position": [2.6, 2.0, 3.4], "target": [0.0, 0.45, 0.0], "fov": 45 },
+  "lights": [
+    { "type": "directional", "direction": [-0.5, -1.0, -0.6], "color": [1.0, 0.96, 0.9], "intensity": 3.0 }
+  ],
+  "materials": {
+    "crate": { "albedoTexture": "crate_albedo.png", "roughness": 0.7 },
+    "floor": { "albedoTexture": "checker_albedo.png", "roughness": 0.8, "uvScale": 2.0 }
+  },
+  "entities": [
+    { "name": "floor", "mesh": "plane", "material": "floor", "scale": [10, 1, 10] },
+    {
+      "name": "crate", "mesh": "cube", "material": "crate",
+      "position": [0, 0.6, 0], "scale": [1.2, 1.2, 1.2], "rotationSpeed": [0, 30, 0]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RenderCore test suite",
+  "description": "Files in QA/TestSuites. The backend stores them and the agent executes them.",
+  "type": "object",
+  "required": ["name", "description", "testType", "configuration"],
+  "additionalProperties": false,
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "testType": { "enum": ["Functional", "Visual", "Performance", "Combined"] },
+    "configuration": {
+      "type": "object",
+      "required": ["checks", "timeoutSeconds"],
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["functional", "visual", "performance", "stress"] }
+        },
+        "timeoutSeconds": {
+          "description": "Limit for each start of the engine.",
+          "type": "integer", "minimum": 1, "maximum": 3600
+        },
+        "scene": {
+          "description": "Set when the suite only works with one scene.",
+          "type": "string"
+        },
+        "functional": {
+          "type": "object",
+          "required": ["requiredTests"],
+          "additionalProperties": false,
+          "properties": { "requiredTests": { "type": "array", "minItems": 1, "items": { "type": "string" } } }
+        },
+        "visual": {
+          "type": "object",
+          "required": ["captureFrame", "pixelTolerance", "maxMae", "maxChangedPixelPercent", "minSsim"],
+          "additionalProperties": false,
+          "properties": {
+            "captureFrame": { "type": "integer", "minimum": 0 },
+            "pixelTolerance": { "type": "integer", "minimum": 0, "maximum": 255 },
+            "maxMae": { "type": "number", "minimum": 0 },
+            "maxChangedPixelPercent": { "type": "number", "minimum": 0, "maximum": 100 },
+            "minSsim": { "type": "number", "minimum": -1, "maximum": 1 }
+          }
+        },
+        "performance": {
+          "type": "object",
+          "required": ["warmupFrames", "frames", "trials", "maxRegressionPercent"],
+          "additionalProperties": false,
+          "properties": {
+            "warmupFrames": { "type": "integer", "minimum": 0 },
+            "frames": { "type": "integer", "minimum": 1 },
+            "trials": { "type": "integer", "minimum": 1, "maximum": 20 },
+            "maxRegressionPercent": { "type": "number", "minimum": 0 }
+          }
+        },
+        "stress": {
+          "type": "object",
+          "required": ["maxFrameTimeMs", "stages"],
+          "additionalProperties": false,
+          "properties": {
+            "maxFrameTimeMs": { "type": "number", "exclusiveMinimum": 0 },
+            "stages": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["name", "objects", "frames"],
+                "additionalProperties": false,
+                "properties": {
+                  "name": { "type": "string" },
+                  "objects": { "type": "integer", "minimum": 1 },
+                  "frames": { "type": "integer", "minimum": 1 }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

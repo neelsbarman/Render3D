@@ -1,0 +1,40 @@
+{
+  "name": "Basic Rendering Regression",
+  "description": "Functional checks, visual comparison and performance comparison in one run.",
+  "testType": "Combined",
+  "configuration": {
+    "checks": [
+      "functional",
+      "visual",
+      "performance"
+    ],
+    "timeoutSeconds": 120,
+    "functional": {
+      "requiredTests": [
+        "CreateWindow",
+        "InitializeRenderer",
+        "LoadShader",
+        "CreateBuffers",
+        "LoadTexture",
+        "RenderCube",
+        "LoadModel",
+        "ResizeWindow",
+        "RepeatedCreateDestroy",
+        "ShutdownEngine"
+      ]
+    },
+    "visual": {
+      "captureFrame": 60,
+      "pixelTolerance": 10,
+      "maxMae": 2.0,
+      "maxChangedPixelPercent": 1.0,
+      "minSsim": 0.95
+    },
+    "performance": {
+      "warmupFrames": 300,
+      "frames": 1000,
+      "trials": 3,
+      "maxRegressionPercent": 10
+    }
+  }
+}

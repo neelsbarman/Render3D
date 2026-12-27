@@ -1,0 +1,42 @@
+{
+  "summary": {
+    "trials": 3,
+    "workload": {
+      "frames": 1000,
+      "height": 1080,
+      "scene": "PBRScene",
+      "warmupFrames": 300,
+      "width": 1920
+    },
+    "drawCalls": 36,
+    "objectCount": 35,
+    "averageFrameTimeMs": 1.034300399999999,
+    "p95FrameTimeMs": 1.3255,
+    "cpuFrameTimeMs": 0.0344203,
+    "gpuFrameTimeMs": 0.8059156479999986,
+    "averageFps": 966.837100710781,
+    "spreadPercent": 2.126577539755323
+  },
+  "maxRegressionPercent": 10.0,
+  "regressionPercent": 25.57809854701937,
+  "baseline": {
+    "trials": 3,
+    "workload": {
+      "frames": 1000,
+      "height": 1080,
+      "scene": "PBRScene",
+      "warmupFrames": 300,
+      "width": 1920
+    },
+    "drawCalls": 36,
+    "objectCount": 35,
+    "averageFrameTimeMs": 0.8236312000000006,
+    "p95FrameTimeMs": 1.1601,
+    "cpuFrameTimeMs": 0.03754610000000004,
+    "gpuFrameTimeMs": 0.3259781120000024,
+    "averageFps": 1214.1356471197294,
+    "spreadPercent": 11.83537000541022
+  },
+  "passed": false,
+  "message": "Average frame time increased by 25.6%, exceeding the configured 10% regression threshold (0.82 ms to 1.03 ms)."
+}

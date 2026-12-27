@@ -1,0 +1,25 @@
+{
+  "name": "Functional Tests",
+  "description": "Checks that the engine can create a window, load its resources, draw, resize and shut down without leaks.",
+  "testType": "Functional",
+  "configuration": {
+    "checks": [
+      "functional"
+    ],
+    "timeoutSeconds": 60,
+    "functional": {
+      "requiredTests": [
+        "CreateWindow",
+        "InitializeRenderer",
+        "LoadShader",
+        "CreateBuffers",
+        "LoadTexture",
+        "RenderCube",
+        "LoadModel",
+        "ResizeWindow",
+        "RepeatedCreateDestroy",
+        "ShutdownEngine"
+      ]
+    }
+  }
+}

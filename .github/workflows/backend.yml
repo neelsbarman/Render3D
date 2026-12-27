@@ -1,0 +1,51 @@
+name: Backend and agent
+
+on:
+  push:
+    paths: [Backend/**, Agent/**, QA/TestSuites/**, .github/workflows/backend.yml]
+  pull_request:
+    paths: [Backend/**, Agent/**, QA/TestSuites/**, .github/workflows/backend.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: rendercore
+          POSTGRES_PASSWORD: only-used-in-this-job
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U rendercore" --health-interval 3s --health-retries 20
+    env:
+      RENDERCORE_TEST_DB: Host=127.0.0.1;Port=5432;Username=rendercore;Password=only-used-in-this-job
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        run: dotnet build Backend/RenderCore.Backend.sln --configuration Release
+      - name: Integration tests
+        run: dotnet test Backend/RenderCore.Backend.sln --configuration Release --no-build
+
+  agent:
+    # The agent starts native processes, which works differently on both systems.
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        run: dotnet build Agent/RenderCore.Agent.sln --configuration Release
+      - name: Tests
+        run: dotnet test Agent/RenderCore.Agent.sln --configuration Release --no-build

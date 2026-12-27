@@ -1,0 +1,17 @@
+{
+  "name": "Performance Benchmark",
+  "description": "Measures frame times in several trials and compares them with the performance baseline.",
+  "testType": "Performance",
+  "configuration": {
+    "checks": [
+      "performance"
+    ],
+    "timeoutSeconds": 120,
+    "performance": {
+      "warmupFrames": 300,
+      "frames": 1000,
+      "trials": 3,
+      "maxRegressionPercent": 10
+    }
+  }
+}

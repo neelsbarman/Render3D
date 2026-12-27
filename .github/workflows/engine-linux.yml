@@ -1,0 +1,33 @@
+name: Engine (Linux)
+
+on:
+  push:
+    paths: [Engine/**, Infrastructure/scripts/build-engine.sh, .github/workflows/engine-linux.yml]
+  pull_request:
+    paths: [Engine/**, Infrastructure/scripts/build-engine.sh, .github/workflows/engine-linux.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install the build dependencies
+        run: sudo apt-get update && sudo apt-get install --yes xorg-dev libgl1-mesa-dev
+
+      - name: Build
+        run: bash Infrastructure/scripts/build-engine.sh
+
+      # The hosted runners have no GPU. The graphics tests run in gpu-tests.yml.
+      - name: CPU tests
+        working-directory: Engine/build
+        run: ctest --label-exclude graphics --output-on-failure
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rendercore-linux
+          path: Engine/builds

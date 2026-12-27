@@ -1,0 +1,27 @@
+# Secrets of this machine (see .env.example)
+.env
+
+# Engine
+Engine/build/
+Engine/builds/
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Frontend
+node_modules/
+dist/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Results of test runs
+/artifacts/
+
+# Frame times depend on the machine, so these baselines are not shared.
+QA/Baselines/**/*.performance.json

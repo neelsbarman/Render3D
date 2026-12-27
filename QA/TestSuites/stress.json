@@ -1,0 +1,42 @@
+{
+  "name": "Stress Test",
+  "description": "Renders 10 to 10,000 objects and then keeps a scene running for a longer time.",
+  "testType": "Performance",
+  "configuration": {
+    "checks": [
+      "stress"
+    ],
+    "timeoutSeconds": 180,
+    "scene": "StressScene",
+    "stress": {
+      "maxFrameTimeMs": 100,
+      "stages": [
+        {
+          "name": "10 objects",
+          "objects": 10,
+          "frames": 300
+        },
+        {
+          "name": "100 objects",
+          "objects": 100,
+          "frames": 300
+        },
+        {
+          "name": "1000 objects",
+          "objects": 1000,
+          "frames": 300
+        },
+        {
+          "name": "10000 objects",
+          "objects": 10000,
+          "frames": 200
+        },
+        {
+          "name": "long run",
+          "objects": 500,
+          "frames": 5000
+        }
+      ]
+    }
+  }
+}
